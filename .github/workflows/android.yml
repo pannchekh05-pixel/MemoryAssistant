@@ -19,6 +19,18 @@ jobs:
           unzip -q MemoryAssistantAndroid-v0.5.zip
           cp -R MemoryAssistantAndroid/. .
           rm -rf MemoryAssistantAndroid MemoryAssistantAndroid-v0.5.zip
+      - name: Patch starter compile issue
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/src/main/java/ru/memoryassistant/MainActivity.kt")
+          s = p.read_text()
+          old = '                                importance = 3,\n                                    createdAtEpochMs = now,'
+          new = '                                importance = 3,\n                                    chatSessionId = null,\n                                    createdAtEpochMs = now,'
+          if old not in s:
+              raise SystemExit("Expected MemoryEntity constructor pattern was not found; refusing to patch blindly.")
+          p.write_text(s.replace(old, new, 1))
+          PY
       - name: Align Java and Kotlin JVM targets
         run: |
           python3 - <<'PY'
