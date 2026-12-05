@@ -9,15 +9,18 @@ Implemented:
 - Response Quality Coach guidance for excessive agreement/praise, repetition,
   generic questions, user-character control and continuity concerns;
 - provider-neutral analyzer boundary with a safe no-op default;
+- conservative offline analyzer for explicit promise markers, with source evidence,
+  deduplication and candidate-only status;
 - bounded context composer using confirmed memories only.
 
 Not yet implemented:
-- on-device LLM runtime, model download, or semantic extraction;
+- on-device LLM runtime, model download, or broad semantic extraction;
 - reliable chat/speaker resolver;
 - cloud backend, authentication and encrypted sync;
 - automatic C.AI UI injection.
 
-The new classes are deterministic building blocks, not claims of end-to-end automation.
+The offline analyzer is intentionally narrow. It is not a general language model and
+must not auto-confirm extracted memories.
 
 See [FREE_AI_STRATEGY.md](docs/FREE_AI_STRATEGY.md) for the no-paid-API product decision,
 privacy rules, and local-model integration plan.
