@@ -19,10 +19,10 @@ class OfflineNarrativeAnalyzer(
 ) : NarrativeAnalyzer {
 
     private val promiseMarkers = listOf(
-        Regex("""(?iu)\\b(?:я\\s+)?обещаю\\b"""),
-        Regex("""(?iu)\\b(?:я\\s+)?пообещал(?:а|и)?\\b"""),
-        Regex("""(?iu)\\b(?:даю\\s+слово|держу\\s+слово)\\b"""),
-        Regex("""(?iu)\\b(?:i\\s+promise|i\\s+swear)\\b""")
+        Regex("""(?iu)\b(?:я\s+)?обещаю\b"""),
+        Regex("""(?iu)\b(?:я\s+)?пообещал(?:а|и)?\b"""),
+        Regex("""(?iu)\b(?:даю\s+слово|держу\s+слово)\b"""),
+        Regex("""(?iu)\b(?:i\s+promise|i\s+swear)\b""")
     )
 
     override suspend fun analyze(request: AnalysisRequest): AnalysisResult {
@@ -89,13 +89,13 @@ class OfflineNarrativeAnalyzer(
     }
 
     private fun splitSentences(text: String): List<String> =
-        text.split(Regex("""(?<=[.!?…])\\s+|\\n+"""))
+        text.split(Regex("""(?<=[.!?…])\s+|\\n+"""))
             .map(String::trim)
             .filter(String::isNotEmpty)
 
     private fun fingerprint(value: String): String {
         val bytes = MessageDigest.getInstance("SHA-256")
-            .digest(value.lowercase().replace(Regex("""\\s+"""), " ").trim().toByteArray(Charsets.UTF_8))
+            .digest(value.lowercase().replace(Regex("""\s+"""), " ").trim().toByteArray(Charsets.UTF_8))
         return bytes.take(12).joinToString("") { "%02x".format(it) }
     }
 }
