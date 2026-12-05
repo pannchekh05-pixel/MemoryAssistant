@@ -89,7 +89,7 @@ class OfflineNarrativeAnalyzer(
     }
 
     private fun splitSentences(text: String): List<String> =
-        text.split(Regex("""(?<=[.!?…])\s+|\\n+"""))
+        text.split(Regex("""(?<=[.!?…])\s+|\n+"""))
             .map(String::trim)
             .filter(String::isNotEmpty)
 
