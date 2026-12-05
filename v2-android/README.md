@@ -7,12 +7,17 @@ Implemented:
 - typed narrative records with chat isolation and evidence references;
 - Story Director guidance for continuity, pacing, causality and character agency;
 - Response Quality Coach guidance for excessive agreement/praise, repetition,
-  generic questions, user-character control and continuity concerns.
+  generic questions, user-character control and continuity concerns;
+- provider-neutral analyzer boundary with a safe no-op default;
+- bounded context composer using confirmed memories only.
 
 Not yet implemented:
-- LLM-backed extraction and semantic evaluation;
+- on-device LLM runtime, model download, or semantic extraction;
 - reliable chat/speaker resolver;
 - cloud backend, authentication and encrypted sync;
 - automatic C.AI UI injection.
 
 The new classes are deterministic building blocks, not claims of end-to-end automation.
+
+See [FREE_AI_STRATEGY.md](docs/FREE_AI_STRATEGY.md) for the no-paid-API product decision,
+privacy rules, and local-model integration plan.
