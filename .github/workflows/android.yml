@@ -18,6 +18,7 @@ jobs:
         run: |
           unzip -q MemoryAssistantAndroid-v0.5.zip
           cp -R MemoryAssistantAndroid/. .
+          cp -R v2-android/. .
           rm -rf MemoryAssistantAndroid MemoryAssistantAndroid-v0.5.zip
       - name: Patch starter compile issue
         run: |
